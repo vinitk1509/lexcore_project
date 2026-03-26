@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="app">
+<header class="header">
+  <div class="logo">
+    <div class="logo-mark">Lx</div>
+    <div>
+      <div class="logo-name">LexCore</div>
+      <div class="logo-tag">NLP Engine v2.0</div>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <button class="nav-pill active" data-page="pipeline">Pipeline</button>
+    <button class="nav-pill" data-page="lemmatizer">Lemmatizer</button>
+    <button class="nav-pill" data-page="morphology">Morphology</button>
+    <button class="nav-pill" data-page="database">Database</button>
+    <button class="nav-pill" data-page="about">Model info</button>
+  </nav>
+</header>
+
+<main class="main">
+  <section class="page active" id="page-pipeline">
+    <div>
+      <div class="section-title">NLP Pipeline</div>
+      <div class="section-sub">6-stage end-to-end analysis: Tokenization → POS Tagging → Dependency Parsing → Lemmatization → Morphological Transformation → Reconstruction</div>
+    </div>
+    <div class="input-card">
+      <div class="input-label">Input sentence</div>
+      <div class="input-row">
+        <input class="main-input" id="pipeline-input" type="text" value="Aditya had a mammoth breakfast" placeholder="Enter any English sentence...">
+        <button class="run-btn" id="run-pipeline-btn">Run Pipeline</button>
+      </div>
+    </div>
+    <div class="pipeline-stages">
+      <button class="stage-btn active" data-stage="0"><span class="stage-num">1</span>Tokenization</button>
+      <button class="stage-btn" data-stage="1"><span class="stage-num">2</span>POS Tagging</button>
+      <button class="stage-btn" data-stage="2"><span class="stage-num">3</span>Dependency</button>
+      <button class="stage-btn" data-stage="3"><span class="stage-num">4</span>Lemmatization</button>
+      <button class="stage-btn" data-stage="4"><span class="stage-num">5</span>Morphology</button>
+      <button class="stage-btn" data-stage="5"><span class="stage-num">6</span>Reconstruction</button>
+    </div>
+    <div class="stage-output" id="stage-output">
+      <div class="empty-state"><div class="empty-icon">⟳</div><div class="empty-text">Run the pipeline to see results</div></div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" id="btn-prev" disabled>← Back</button>
+      <button class="nav-btn" id="btn-next" disabled>Next →</button>
+      <span class="nav-stage-info" id="stage-info"></span>
+    </div>
+  </section>
+
+  <section class="page" id="page-lemmatizer">
+    <div>
+      <div class="section-title">Probabilistic Lemmatizer</div>
+      <div class="section-sub">Bayesian lemma extraction from irregular tables, suffix rules, and lexicon priors</div>
+    </div>
+    <div class="input-card">
+      <div class="input-label">Word to lemmatize</div>
+      <div class="input-row">
+        <input class="main-input" id="lemma-input" type="text" placeholder="e.g. wolves, running, happiest, mammoth...">
+        <select class="morph-select" id="lemma-pos" style="max-width:180px">
+          <option value="">POS hint (auto)</option>
+          <option value="VERB">Verb</option>
+          <option value="NOUN">Noun</option>
+          <option value="ADJ">Adjective</option>
+          <option value="ADV">Adverb</option>
+        </select>
+        <button class="run-btn" id="run-lemma-btn">Analyze</button>
+      </div>
+    </div>
+    <div class="stage-output" id="lemma-output">
+      <div class="empty-state"><div class="empty-icon">λ</div><div class="empty-text">Enter a word to extract its lemma</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-morphology">
+    <div>
+      <div class="section-title">Morphological Parser</div>
+      <div class="section-sub">Plural/singular conversion, verb conjugations, comparatives, superlatives, and auxiliary transformations</div>
+    </div>
+    <div class="input-card">
+      <div class="input-label">Word + operation</div>
+      <div class="input-row">
+        <input class="main-input" id="morph-word-input" type="text" placeholder="e.g. wolf, run, happy, can...">
+        <select class="morph-select" id="morph-op" style="max-width:240px">
+          <option value="all">Expand all forms</option>
+          <option value="pluralize">Singular → Plural</option>
+          <option value="singularize">Plural → Singular</option>
+          <option value="past">Base → Past tense</option>
+          <option value="pastpart">Base → Past participle</option>
+          <option value="3sg">Base → 3rd person sg</option>
+          <option value="gerund">Base → Gerund (-ing)</option>
+          <option value="comparative">Base → Comparative</option>
+          <option value="superlative">Base → Superlative</option>
+          <option value="negaux">Auxiliary → Negative</option>
+          <option value="contraaux">Auxiliary → Contraction</option>
+        </select>
+        <button class="run-btn" id="run-morph-btn">Transform</button>
+      </div>
+    </div>
+    <div class="stage-output" id="morph-output">
+      <div class="empty-state"><div class="empty-icon">∂</div><div class="empty-text">Enter a word and select an operation</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-database">
+    <div>
+      <div class="section-title">Lexical Database</div>
+      <div class="section-sub">Suffix probability table · Irregular forms · Auxiliary verbs · Bigram transitions</div>
+    </div>
+    <div class="input-card" style="padding:16px 20px">
+      <div class="db-filters">
+        <input class="db-search" id="db-search" placeholder="Search entries...">
+        <div class="db-tab-btns">
+          <button class="db-tab-btn active" data-db-view="suffixes">Suffixes</button>
+          <button class="db-tab-btn" data-db-view="irregulars">Irregulars</button>
+          <button class="db-tab-btn" data-db-view="auxiliaries">Auxiliaries</button>
+          <button class="db-tab-btn" data-db-view="transitions">Bigram transitions</button>
+        </div>
+      </div>
+      <div id="db-content"></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-about">
+    <div>
+      <div class="section-title">Model Architecture</div>
+      <div class="section-sub">How each stage works under the hood</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+      <div class="morph-card"><div class="morph-word" style="font-size:14px;margin-bottom:8px">1. Tokenizer</div><div style="font-size:13px;color:var(--text2);line-height:1.7">Regex boundary matching splits raw text into tokens with character offsets.</div></div>
+      <div class="morph-card"><div class="morph-word" style="font-size:14px;margin-bottom:8px">2. POS Tagger</div><div style="font-size:13px;color:var(--text2);line-height:1.7">Bigram HMM with Viterbi decoding and positional overrides.</div></div>
+      <div class="morph-card"><div class="morph-word" style="font-size:14px;margin-bottom:8px">3. Dependency Parser</div><div style="font-size:13px;color:var(--text2);line-height:1.7">Rule-based head attachment using POS-conditioned relations.</div></div>
+      <div class="morph-card"><div class="morph-word" style="font-size:14px;margin-bottom:8px">4. Lemmatizer</div><div style="font-size:13px;color:var(--text2);line-height:1.7">Irregular-first lookup, then suffix-based restoration with lexicon boosts.</div></div>
+      <div class="morph-card"><div class="morph-word" style="font-size:14px;margin-bottom:8px">5. Morphology</div><div style="font-size:13px;color:var(--text2);line-height:1.7">Ordered rule cascade covering pluralization, conjugation, and adjective grading.</div></div>
+      <div class="morph-card"><div class="morph-word" style="font-size:14px;margin-bottom:8px">6. Reconstruction</div><div style="font-size:13px;color:var(--text2);line-height:1.7">Rebuilds sentence form and highlights tokens whose lemma differs from the surface form.</div></div>
+    </div>
+  </section>
+</main>
+</div>
+{% endblock %}
